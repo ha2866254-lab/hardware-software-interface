@@ -2,42 +2,37 @@
 
 #include <stdio.h>
 
-#include "binary_search.h"
+#include "binary_search.h" 
 
-int binary_search(int *v, int len, int dest)
+int binary_search(int *v, int len, int x)
 {
-	int start = 0;
-	int end = len - 1;
-	int middle;
+    int left;
+    int right;
+    int mid;
 
-	/**
-	 * TODO: Implement binary search
-	 */
-loop:
-	if (start > end)
-		return -1;
+    left = 0;
+    right = len - 1;
 
-	middle = (end + start) / 2;
+check:
+    if (left > right) goto not_found;
 
-	/* Element found */
+    mid = (left + right) / 2;
 
-	if (v[middle] == dest)
-		goto out;
+    if (v[mid] == x) goto found;
+    if (x < v[mid]) goto search_left;
+    goto search_right;
 
-	/* Search to the left */
+search_left:
+    right = mid - 1;
+    goto check;
 
-	if (v[middle] < dest)
-		goto bigger;
+search_right:
+    left = mid + 1;
+    goto check;
 
-	end = middle - 1;
-	goto loop;
+found:
+    return mid;
 
-bigger:
-	/* Search to the right */
-
-	start = middle + 1;
-	goto loop;
-
-out:
-	return middle;
+not_found:
+    return -1;
 }

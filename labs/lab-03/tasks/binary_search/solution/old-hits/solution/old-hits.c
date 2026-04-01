@@ -4,21 +4,21 @@
 #include <openssl/evp.h>
 #include <openssl/err.h>
 
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <stdbool.h> 
+#include <stdio.h> 
+#include <stdlib.h>  
+#include <string.h>                             
 
 #define BUFSIZE 4096
-#define YOUTUBE_LINK_LENGTH 43
+#define YOUTUBE_LINK_LENGTH 43 
 #define NUM_LINKS 10
 
 int secret;
 static const unsigned char m_key[] = "<2DaTM`q8w9C@~1}t{:M#<#HV^SayYT9";
 static const unsigned char  m_iv[] = "V-To)F`z z'> ;m<";
 
-/*
- * Encrypt and decrypt process taken from
+/* 
+  *  Enrypt and decrypt process taken from
  * https://wiki.openssl.org/index.php/EVP_Symmetric_Encryption_and_Decryption
  */
 int proc_encrypt(unsigned char *text, int text_len, const unsigned char *key,

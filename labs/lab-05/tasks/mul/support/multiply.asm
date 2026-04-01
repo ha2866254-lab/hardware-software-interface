@@ -1,8 +1,7 @@
+
 ; SPDX-License-Identifier: BSD-3-Clause
 
 %include "printf64.asm"
-
-; https://en.wikibooks.org/wiki/X86_Assembly/Arithmetic
 
 section .data
     num1 db 43
@@ -21,17 +20,23 @@ main:
     push rbp
     mov rbp, rsp
 
-    ; Multiplication for db
     mov al, byte [num1]
     mov bl, byte [num2]
     mul bl
 
-    ; Print result in hexa
     PRINTF64 `Result is: 0x%hx\n\x0`, rax
 
+    mov ax, word [num1_w]
+    mul word [num2_w]
+    PRINTF64 `Result is: 0x%hx%04hx\n\x0`, rdx, rax
 
-      ; TODO: Implement multiplication for dw, dd and dq data types.
+    mov eax, dword [num1_d]
+    mul dword [num2_d]
+    PRINTF64 `Result is: 0x%x%08x\n\x0`, rdx, rax
 
+    mov rax, qword [num1_q]
+    mul qword [num2_q]
+    PRINTF64 `Result is: 0x%lx%016lx\n\x0`, rdx, rax
 
     leave
     ret
